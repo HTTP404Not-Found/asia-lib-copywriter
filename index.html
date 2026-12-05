@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>亞大圖書館活動文案小幫手｜作業練習</title>
+  <meta name="description" content="輸入活動場次與重點，AI 產生 IG 貼文與海報標語。課程作業練習用，非官方服務。">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #1d4e89;
+      --brand-soft: #eaf2fb;
+      --accent: #c2410c;
+      --ink: #1c2733;
+      --muted: #5c6b7a;
+      --line: #d8e1ea;
+    }
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: #f7f9fc;
+      line-height: 1.7;
+    }
+    .practice-banner {
+      background: #c8102e;
+      color: #fff;
+      font-weight: 700;
+      padding: .7rem 1rem;
+      text-align: center;
+      font-size: .95rem;
+      line-height: 1.5;
+      position: sticky;
+      top: 0;
+      z-index: 1030;
+      box-shadow: 0 2px 6px rgba(0,0,0,.18);
+    }
+    .practice-banner a { color: #fff; text-decoration: underline; font-weight: 700; }
+    .hero {
+      background: linear-gradient(135deg, var(--brand) 0%, #2f6fb3 100%);
+      color: #fff;
+      padding: 2rem 0 1.6rem;
+    }
+    .hero h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: .5rem; }
+    .hero p { margin-bottom: .4rem; opacity: .95; font-size: .95rem; }
+    .badge-topic {
+      display: inline-block;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      padding: .15rem .7rem;
+      font-size: .8rem;
+      margin-bottom: .6rem;
+    }
+    .card-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(16,24,40,.05);
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: .75rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 1.1rem;
+      background: var(--brand);
+      border-radius: 2px;
+    }
+    .example-btn {
+      text-align: left;
+      font-size: .88rem;
+      border: 1px solid var(--line);
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-radius: 8px;
+      padding: .55rem .8rem;
+      width: 100%;
+      transition: background .15s, border-color .15s;
+    }
+    .example-btn:hover, .example-btn:focus {
+      background: #dceaf9;
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .char-counter { font-size: .82rem; color: var(--muted); }
+    .char-counter.over { color: #c8102e; font-weight: 700; }
+    #question {
+      resize: vertical;
+      min-height: 110px;
+      font-size: 1rem;
+    }
+    #question:focus { border-color: var(--brand); box-shadow: 0 0 0 .2rem rgba(29,78,137,.15); }
+    .field-error {
+      color: #c8102e;
+      font-size: .86rem;
+      margin-top: .35rem;
+      font-weight: 600;
+    }
+    .btn-generate {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      padding: .6rem 1.4rem;
+    }
+    .btn-generate:hover:not(:disabled) { background: #173d6b; border-color: #173d6b; color: #fff; }
+    .btn-generate:disabled { opacity: .65; cursor: not-allowed; }
+    .answer-box {
+      background: #fbfcfe;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 120px;
+      font-size: .98rem;
+    }
+    .answer-placeholder { color: var(--muted); }
+    .loading-row { display: none; align-items: center; gap: .6rem; color: var(--brand); font-weight: 600; }
+    .loading-row.show { display: flex; }
+    .spinner-dot {
+      width: 1.1rem; height: 1.1rem;
+      border: 2.5px solid #cfe0f2;
+      border-top-color: var(--brand);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .alert-error {
+      display: none;
+      background: #fdecea;
+      border: 1px solid #f5c2be;
+      color: #8f1d14;
+      border-radius: 8px;
+      padding: .7rem .9rem;
+      font-size: .92rem;
+      margin-top: .75rem;
+    }
+    .alert-error.show { display: block; }
+    .demo-note {
+      background: #fff8e6;
+      border: 1px solid #f2dc9b;
+      color: #6b4e00;
+      border-radius: 8px;
+      padding: .65rem .9rem;
+      font-size: .88rem;
+    }
+    .source-list { font-size: .88rem; color: var(--muted); }
+    .source-list a { color: var(--brand); }
+    .privacy-note {
+      font-size: .85rem;
+      color: var(--muted);
+      background: #f2f5f8;
+      border-radius: 8px;
+      padding: .6rem .8rem;
+    }
+    .session-row {
+      font-size: .85rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .session-list {
+      font-size: .85rem;
+      color: var(--muted);
+      max-height: 150px;
+      overflow-y: auto;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: .5rem .7rem;
+      display: none;
+    }
+    .session-list.show { display: block; }
+    .session-list div { padding: .15rem 0; border-bottom: 1px solid #eef2f6; }
+    .session-list div:last-child { border-bottom: 0; }
+    .copy-toast {
+      font-size: .82rem;
+      color: #1a7f37;
+      font-weight: 600;
+      display: none;
+    }
+    .copy-toast.show { display: inline; }
+    footer {
+      background: #eef2f7;
+      border-top: 1px solid var(--line);
+      padding: 1.2rem 0;
+      font-size: .85rem;
+      color: var(--muted);
+      margin-top: 2rem;
+    }
+    .owner-code { font-weight: 700; color: var(--ink); letter-spacing: .05em; }
+    @media (max-width: 576px) {
+      .hero h1 { font-size: 1.35rem; }
+      .card-panel { padding: 1rem; }
+      .practice-banner { font-size: .88rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 醒目紅色標示：僅供課程練習（範本要求，不可刪除） -->
+  <div class="practice-banner" role="alert">
+    ⚠️ 僅供課程練習使用，非官方服務；AI 的回答可能有誤，請以圖書館公告為準。
+    <a href="https://library.asia.edu.tw/p/406-1004-15877,r45.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">查看原始公告</a>
+  </div>
+
+  <header class="hero">
+    <div class="container">
+      <span class="badge-topic">AI 小幫手・活動文案產生器</span>
+      <h1>亞大圖書館活動文案小幫手</h1>
+      <p>告訴我想宣傳哪一場講習、想強調什麼，我會產生 <strong>IG 貼文</strong>、<strong>海報標語</strong> 和 <strong>hashtag</strong>。</p>
+      <p class="mb-0" style="font-size:.85rem;opacity:.9;">資料來源：亞洲大學圖書館 115-1「電子資源利用講習」共 9 場次</p>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <div class="row g-4">
+      <div class="col-lg-7">
+
+        <!-- ① 輸入區 -->
+        <section class="card-panel mb-4">
+          <h2 class="section-title">想宣傳哪一場活動？</h2>
+
+          <label for="question" class="form-label fw-semibold">問題 <span class="text-danger">*</span></label>
+          <textarea id="question" class="form-control" maxlength="300"
+                    placeholder="例如：幫我寫 12/09 InCites JCR 那場的 IG 貼文，強調線上參加很方便"
+                    aria-describedby="charCounter questionError"></textarea>
+          <div class="d-flex justify-content-between align-items-center mt-1">
+            <div id="questionError" class="field-error" role="alert"></div>
+            <div id="charCounter" class="char-counter ms-auto">0 / 300 字</div>
+          </div>
+
+          <div class="privacy-note mt-3">
+            🔒 請不要輸入姓名、學號、電話、Email 等個人資料。本網站不收集任何個人資料，問題只會送往後端產生文案。
+          </div>
+
+          <div class="mt-3">
+            <div class="fw-semibold mb-2" style="font-size:.9rem;">範例問題（點一下帶入）：</div>
+            <div class="row g-2">
+              <div class="col-12">
+                <button type="button" class="example-btn" data-q="幫我寫 12/09 InCites JCR 那場的 IG 貼文，強調線上參加很方便">
+                  幫我寫 12/09 InCites JCR 那場的 IG 貼文，強調線上參加很方便
+                </button>
+              </div>
+              <div class="col-12">
+                <button type="button" class="example-btn" data-q="Endnote 那場的地點在哪？人數上限多少？">
+                  Endnote 那場的地點在哪？人數上限多少？
+                </button>
+              </div>
+              <div class="col-12">
+                <button type="button" class="example-btn" data-q="Turnitin AI 寫作偵測功能講習需要報名嗎？誰可以參加？">
+                  Turnitin AI 寫作偵測功能講習需要報名嗎？誰可以參加？
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex align-items-center gap-3 mt-4 flex-wrap">
+            <button type="button" id="submitBtn" class="btn btn-generate">產生文案</button>
+            <button type="button" id="clearBtn" class="btn btn-outline-secondary btn-sm">清除</button>
+            <div id="loadingRow" class="loading-row" aria-live="polite">
+              <span class="spinner-dot"></span><span>思考中…</span>
+            </div>
+          </div>
+
+          <div id="errorBox" class="alert-error" role="alert"></div>
+        </section>
+
+        <!-- ② 回答顯示 -->
+        <section class="card-panel">
+          <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+            <h2 class="section-title mb-0">AI 的回答</h2>
+            <div class="d-flex align-items-center gap-2">
+              <span id="copyToast" class="copy-toast">✓ 已複製</span>
+              <button type="button" id="copyBtn" class="btn btn-outline-secondary btn-sm" disabled>複製文案</button>
+              <button type="button" id="speakBtn" class="btn btn-outline-secondary btn-sm" disabled>🔊 朗讀</button>
+            </div>
+          </div>
+          <div id="answerBox" class="answer-box" aria-live="polite">
+            <span class="answer-placeholder">回答會顯示在這裡。輸入問題後按「產生文案」。</span>
+          </div>
+          <div class="session-row mt-3">
+            <span id="sessionInfo">對話紀錄：0 則（最多保留 6 則）</span>
+            <div class="d-flex gap-2">
+              <button type="button" id="toggleHistoryBtn" class="btn btn-link btn-sm p-0">查看紀錄</button>
+              <button type="button" id="resetHistoryBtn" class="btn btn-link btn-sm p-0 text-danger">清除紀錄</button>
+            </div>
+          </div>
+          <div id="sessionList" class="session-list mt-2"></div>
+        </section>
+
+      </div>
+
+      <div class="col-lg-5">
+
+        <!-- ③ 可以問什麼 -->
+        <section class="card-panel mb-4">
+          <h2 class="section-title">可以問什麼</h2>
+          <ul class="mb-0 ps-3" style="font-size:.92rem;">
+            <li>某場次的時間、地點、人數上限</li>
+            <li>需不需要報名？誰可以參加？</li>
+            <li>寫 IG 貼文、海報標語、hashtag</li>
+            <li>有沒有獎助學金或研習時數</li>
+          </ul>
+          <div class="demo-note mt-3">
+            💡 這位小幫手<strong>只會根據圖書館公告的 9 場次資料</strong>回答。問到資料裡沒有的場次或無關的問題，它會直接說「沒有資料」，不會亂編。
+          </div>
+        </section>
+
+        <!-- ④ 資料來源 -->
+        <section class="card-panel mb-4">
+          <h2 class="section-title">資料來源</h2>
+          <div class="source-list">
+            <p class="mb-2">本小幫手的知識庫來自亞洲大學圖書館的公開公告：</p>
+            <ul class="ps-3 mb-2">
+              <li><a href="https://library.asia.edu.tw/p/406-1004-15877,r45.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">115-1 電子資源利用講習（9 場次明細）</a></li>
+              <li><a href="https://library.asia.edu.tw/p/403-1004-45.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">電子資源利用講習及報名（歷年列表）</a></li>
+            </ul>
+            <p class="mb-0">活動資訊以圖書館公告為準，本網頁僅為課程練習。</p>
+          </div>
+        </section>
+
+        <!-- ⑤ 加入行事曆 -->
+        <section class="card-panel">
+          <h2 class="section-title">加入行事曆</h2>
+          <p class="mb-2" style="font-size:.9rem;">把還沒舉辦的場次加進自己的 Google 日曆：</p>
+          <div class="d-grid gap-2" id="calendarList"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <div>網頁負責人：<span class="owner-code">112021073</span></div>
+          <div class="mt-1">網站系統建置與規劃｜作業 2-B｜僅供課程練習使用，非官方服務</div>
+        </div>
+        <div class="col-md-4 text-md-end mt-2 mt-md-0">
+          <a href="https://library.asia.edu.tw/p/406-1004-15877,r45.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">圖書館原始公告</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== 設定 =====
+    // 貼上 Apps Script 部署後的 /exec 網址；空白 = 試玩模式
+    const SCRIPT_URL = '';
+    const MAX_LEN = 300;
+    const MAX_HISTORY = 6;      // 前端最多保留 6 則（3 問 3 答）
+    const MAX_HISTORY_CHARS = 1200;
+
+    // 還沒舉辦的場次（資料來源：115-1 公告），供「加入行事曆」使用
+    const UPCOMING = [
+      { title: '115-1 電子資源利用講習(6)_InCites JCR',
+        start: '20261209T151000', end: '20261209T170000',
+        location: 'Teams 線上同步教學課程', detail: '線上課程連結網址將於活動開始前3日 E-Mail 至報名者個人信箱。' },
+      { title: '115-1 Turnitin AI 寫作偵測功能講習(3)',
+        start: '20261210T121000', end: '20261210T130000',
+        location: 'Teams 線上同步教學課程', detail: '本校專任教師優先、碩博士研究生。不需報名，直接點選連結即可。' }
+    ];
+
+    // ===== 元素 =====
+    const questionEl = document.getElementById('question');
+    const questionError = document.getElementById('questionError');
+    const charCounter = document.getElementById('charCounter');
+    const submitBtn = document.getElementById('submitBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const loadingRow = document.getElementById('loadingRow');
+    const errorBox = document.getElementById('errorBox');
+    const answerBox = document.getElementById('answerBox');
+    const copyBtn = document.getElementById('copyBtn');
+    const speakBtn = document.getElementById('speakBtn');
+    const copyToast = document.getElementById('copyToast');
+    const sessionInfo = document.getElementById('sessionInfo');
+    const sessionList = document.getElementById('sessionList');
+    const toggleHistoryBtn = document.getElementById('toggleHistoryBtn');
+    const resetHistoryBtn = document.getElementById('resetHistoryBtn');
+    const calendarList = document.getElementById('calendarList');
+
+    let history = [];      // [{role:'user'|'model', text:...}]
+    let busy = false;
+    let lastAnswer = '';
+
+    // ===== 字數計數 =====
+    function updateCounter() {
+      const len = questionEl.value.length;
+      charCounter.textContent = len + ' / ' + MAX_LEN + ' 字';
+      charCounter.classList.toggle('over', len > MAX_LEN);
+    }
+    questionEl.addEventListener('input', function () {
+      updateCounter();
+      if (questionEl.value.trim()) setFieldError('');
+    });
+
+    function setFieldError(msg) {
+      questionError.textContent = msg;
+      questionEl.classList.toggle('is-invalid', !!msg);
+    }
+    function setError(msg) {
+      errorBox.textContent = msg || '';
+      errorBox.classList.toggle('show', !!msg);
+    }
+
+    // ===== 範例問題按鈕 =====
+    document.querySelectorAll('.example-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        questionEl.value = btn.getAttribute('data-q');
+        updateCounter();
+        setFieldError('');
+        setError('');
+        questionEl.focus();
+      });
+    });
+
+    // ===== 清除 =====
+    clearBtn.addEventListener('click', function () {
+      questionEl.value = '';
+      updateCounter();
+      setFieldError('');
+      setError('');
+      answerBox.textContent = '';
+      const ph = document.createElement('span');
+      ph.className = 'answer-placeholder';
+      ph.textContent = '回答會顯示在這裡。輸入問題後按「產生文案」。';
+      answerBox.appendChild(ph);
+      lastAnswer = '';
+      copyBtn.disabled = true;
+      speakBtn.disabled = true;
+      questionEl.focus();
+    });
+
+    // ===== 送出 =====
+    submitBtn.addEventListener('click', handleSubmit);
+    questionEl.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') handleSubmit();
+    });
+
+    async function handleSubmit() {
+      if (busy) return;
+
+      const q = questionEl.value.trim();
+      setError('');
+
+      // 前端檢查：必填
+      if (!q) {
+        setFieldError('請輸入問題後再送出。');
+        questionEl.focus();
+        return;
+      }
+      // 前端檢查：字數上限
+      if (q.length > MAX_LEN) {
+        setFieldError('問題超過 ' + MAX_LEN + ' 字上限（目前 ' + q.length + ' 字），請縮短後再試。');
+        questionEl.focus();
+        return;
+      }
+      setFieldError('');
+
+      busy = true;
+      submitBtn.disabled = true;
+      loadingRow.classList.add('show');
+      answerBox.textContent = '';
+      const thinking = document.createElement('span');
+      thinking.className = 'answer-placeholder';
+      thinking.textContent = '思考中…';
+      answerBox.appendChild(thinking);
+
+      try {
+        const answer = SCRIPT_URL ? await askBackend(q) : await demoAnswer(q);
+        lastAnswer = answer;
+        // 用 textContent 顯示，不使用 innerHTML
+        answerBox.textContent = answer;
+        copyBtn.disabled = false;
+        speakBtn.disabled = false;
+
+        history.push({ role: 'user', text: q });
+        history.push({ role: 'model', text: answer });
+        trimHistory();
+        renderHistory();
+        questionEl.value = '';
+        updateCounter();
+      } catch (err) {
+        answerBox.textContent = '';
+        const ph = document.createElement('span');
+        ph.className = 'answer-placeholder';
+        ph.textContent = '（沒有取得回答）';
+        answerBox.appendChild(ph);
+        setError(err && err.message ? err.message : '連不到後端，請稍後再試。');
+      } finally {
+        busy = false;
+        submitBtn.disabled = false;
+        loadingRow.classList.remove('show');
+      }
+    }
+
+    // ===== 呼叫後端 =====
+    async function askBackend(question) {
+      let res;
+      try {
+        // 不要設定 headers（避免 CORS 預檢）；本文用 JSON.stringify 送
+        res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({ question: question, history: history })
+        });
+      } catch (networkErr) {
+        throw new Error('連不到後端，請檢查網路後再試。');
+      }
+
+      let data;
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        throw new Error('後端回應格式不對（可能還沒部署或存取權沒設成「所有人」）。');
+      }
+
+      if (!data || data.ok !== true) {
+        throw new Error((data && data.error) ? data.error : '後端沒有回傳回答。');
+      }
+      return String(data.answer || '').trim();
+    }
+
+    // ===== 試玩模式（後端還沒接上時）=====
+    async function demoAnswer(question) {
+      await new Promise(function (r) { setTimeout(r, 700); });
+      return '【試玩模式】目前還沒接上後端，所以這不是 AI 的回答。\n\n' +
+             '你的問題是：「' + question + '」\n\n' +
+             '等 Apps Script 部署完成、把 /exec 網址貼到 index.html 的 SCRIPT_URL 之後，' +
+             '這裡就會顯示 Gemini 產生的 IG 貼文、海報標語與 hashtag。';
+    }
+
+    // ===== 對話紀錄 =====
+    function trimHistory() {
+      if (history.length > MAX_HISTORY) history = history.slice(-MAX_HISTORY);
+      let total = 0;
+      const kept = [];
+      for (let i = history.length - 1; i >= 0; i--) {
+        if (total + history[i].text.length > MAX_HISTORY_CHARS) break;
+        total += history[i].text.length;
+        kept.unshift(history[i]);
+      }
+      history = kept;
+    }
+
+    function renderHistory() {
+      sessionInfo.textContent = '對話紀錄：' + history.length + ' 則（最多保留 ' + MAX_HISTORY + ' 則）';
+      sessionList.textContent = '';
+      if (!history.length) {
+        const empty = document.createElement('div');
+        empty.textContent = '（目前沒有紀錄）';
+        sessionList.appendChild(empty);
+        return;
+      }
+      history.forEach(function (turn) {
+        const row = document.createElement('div');
+        const who = turn.role === 'user' ? '我：' : 'AI：';
+        row.textContent = who + turn.text.slice(0, 60) + (turn.text.length > 60 ? '…' : '');
+        sessionList.appendChild(row);
+      });
+    }
+
+    toggleHistoryBtn.addEventListener('click', function () {
+      const shown = sessionList.classList.toggle('show');
+      toggleHistoryBtn.textContent = shown ? '隱藏紀錄' : '查看紀錄';
+      if (shown) renderHistory();
+    });
+
+    resetHistoryBtn.addEventListener('click', function () {
+      history = [];
+      renderHistory();
+      if (sessionList.classList.contains('show')) renderHistory();
+    });
+
+    // ===== 一鍵複製 =====
+    copyBtn.addEventListener('click', async function () {
+      if (!lastAnswer) return;
+      try {
+        await navigator.clipboard.writeText(lastAnswer);
+        copyToast.classList.add('show');
+        setTimeout(function () { copyToast.classList.remove('show'); }, 1800);
+      } catch (e) {
+        setError('瀏覽器不允許複製，請手動選取文字複製。');
+      }
+    });
+
+    // ===== 朗讀回答（瀏覽器內建 speechSynthesis）=====
+    speakBtn.addEventListener('click', function () {
+      if (!lastAnswer) return;
+      if (!('speechSynthesis' in window)) {
+        setError('這個瀏覽器不支援朗讀功能。');
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        speakBtn.textContent = '🔊 朗讀';
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(lastAnswer);
+      utter.lang = 'zh-TW';
+      utter.rate = 1.0;
+      utter.onend = function () { speakBtn.textContent = '🔊 朗讀'; };
+      window.speechSynthesis.speak(utter);
+      speakBtn.textContent = '⏹ 停止';
+    });
+
+    // ===== 加入 Google 日曆 =====
+    function buildCalendarUrl(ev) {
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: ev.title,
+        dates: ev.start + '/' + ev.end,
+        location: ev.location,
+        details: ev.detail + '\n\n資料來源：亞洲大學圖書館 115-1 電子資源利用講習公告\n' +
+                 'https://library.asia.edu.tw/p/406-1004-15877,r45.php?Lang=zh-tw'
+      });
+      return 'https://calendar.google.com/calendar/render?' + params.toString();
+    }
+
+    UPCOMING.forEach(function (ev) {
+      const a = document.createElement('a');
+      a.className = 'btn btn-outline-primary btn-sm text-start';
+      a.href = buildCalendarUrl(ev);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = '📅 ' + ev.title;
+      calendarList.appendChild(a);
+    });
+
+    // 初始
+    updateCounter();
+    renderHistory();
+  </script>
+</body>
+</html>

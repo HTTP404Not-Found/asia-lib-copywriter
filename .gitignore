@@ -1,0 +1,5 @@
+# 繳交文件與截圖不進公開儲存庫
+*.pdf
+*.docx
+shots/
+node_modules/

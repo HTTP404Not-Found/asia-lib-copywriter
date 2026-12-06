@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>亞大圖書館活動文案小幫手｜作業練習</title>
-  <meta name="description" content="輸入活動場次與重點，AI 產生 IG 貼文與海報標語。課程作業練習用，非官方服務。">
+  <title>亞大活動海報文案小幫手｜作業練習</title>
+  <meta name="description" content="輸入校內活動場次與重點，AI 產生海報主標題、副標題、宣傳標語與短文。課程作業練習用，非官方服務。">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -213,16 +213,16 @@
 
   <!-- 醒目紅色標示：僅供課程練習（範本要求，不可刪除） -->
   <div class="practice-banner" role="alert">
-    ⚠️ 僅供課程練習使用，非官方服務；AI 的回答可能有誤，請以圖書館公告為準。
-    <a href="https://library.asia.edu.tw/p/406-1004-15877,r45.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">查看原始公告</a>
+    ⚠️ 僅供課程練習使用，非官方服務；AI 的回答可能有誤，請以學校公告為準。
+    <a href="https://webap.asia.edu.tw/cfd2020" target="_blank" rel="noopener noreferrer">查看原始公告</a>
   </div>
 
   <header class="hero">
     <div class="container">
-      <span class="badge-topic">AI 小幫手・活動文案產生器</span>
-      <h1>亞大圖書館活動文案小幫手</h1>
-      <p>告訴我想宣傳哪一場講習、想強調什麼，我會產生 <strong>IG 貼文</strong>、<strong>海報標語</strong> 和 <strong>hashtag</strong>。</p>
-      <p class="mb-0" style="font-size:.85rem;opacity:.9;">資料來源：亞洲大學圖書館 115-1「電子資源利用講習」共 9 場次</p>
+      <span class="badge-topic">AI 小幫手・海報文案產生器</span>
+      <h1>亞大活動海報文案小幫手</h1>
+      <p>告訴我想宣傳哪一場活動、想強調什麼，我會產生 <strong>海報主標題</strong>、<strong>副標題</strong>、<strong>宣傳標語</strong>、<strong>宣傳短文</strong> 和 <strong>hashtag</strong>。</p>
+      <p class="mb-0" style="font-size:.85rem;opacity:.9;">資料來源：亞洲大學 115-1「通識教育活動」共 7 場次</p>
     </div>
   </header>
 
@@ -236,7 +236,7 @@
 
           <label for="question" class="form-label fw-semibold">問題 <span class="text-danger">*</span></label>
           <textarea id="question" class="form-control" maxlength="300"
-                    placeholder="例如：幫我寫 12/09 InCites JCR 那場的 IG 貼文，強調線上參加很方便"
+                    placeholder="例如：幫我寫 12/14 永續講座的海報文案，強調還有名額"
                     aria-describedby="charCounter questionError"></textarea>
           <div class="d-flex justify-content-between align-items-center mt-1">
             <div id="questionError" class="field-error" role="alert"></div>
@@ -251,18 +251,18 @@
             <div class="fw-semibold mb-2" style="font-size:.9rem;">範例問題（點一下帶入）：</div>
             <div class="row g-2">
               <div class="col-12">
-                <button type="button" class="example-btn" data-q="幫我寫 12/09 InCites JCR 那場的 IG 貼文，強調線上參加很方便">
-                  幫我寫 12/09 InCites JCR 那場的 IG 貼文，強調線上參加很方便
+                <button type="button" class="example-btn" data-q="幫我寫 12/14 永續講座的海報文案，強調還有名額">
+                  幫我寫 12/14 永續講座的海報文案，強調還有名額
                 </button>
               </div>
               <div class="col-12">
-                <button type="button" class="example-btn" data-q="Endnote 那場的地點在哪？人數上限多少？">
-                  Endnote 那場的地點在哪？人數上限多少？
+                <button type="button" class="example-btn" data-q="12/07 國際志工那場的時間地點在哪？還能報名嗎？">
+                  12/07 國際志工那場的時間地點在哪？還能報名嗎？
                 </button>
               </div>
               <div class="col-12">
-                <button type="button" class="example-btn" data-q="Turnitin AI 寫作偵測功能講習需要報名嗎？誰可以參加？">
-                  Turnitin AI 寫作偵測功能講習需要報名嗎？誰可以參加？
+                <button type="button" class="example-btn" data-q="情感教育講座額滿了嗎？現場還有沒有位置？">
+                  情感教育講座額滿了嗎？現場還有沒有位置？
                 </button>
               </div>
             </div>
@@ -310,13 +310,13 @@
         <section class="card-panel mb-4">
           <h2 class="section-title">可以問什麼</h2>
           <ul class="mb-0 ps-3" style="font-size:.92rem;">
-            <li>某場次的時間、地點、人數上限</li>
-            <li>需不需要報名？誰可以參加？</li>
-            <li>寫 IG 貼文、海報標語、hashtag</li>
-            <li>有沒有獎助學金或研習時數</li>
+            <li>海報主標題、副標題、三句宣傳標語</li>
+            <li>宣傳短文（適合貼 IG 或群組公告）</li>
+            <li>某場次的時間、地點、講者、主辦單位</li>
+            <li>額滿了嗎？還能不能報名？有沒有研習時數</li>
           </ul>
           <div class="demo-note mt-3">
-            💡 這位小幫手<strong>只會根據圖書館公告的 9 場次資料</strong>回答。問到資料裡沒有的場次或無關的問題，它會直接說「沒有資料」，不會亂編。
+            💡 這位小幫手<strong>只會根據學校公告的 7 場次資料</strong>回答。問到資料裡沒有的場次或無關的問題，它會直接說「沒有資料」，不會亂編。
           </div>
         </section>
 
@@ -324,12 +324,12 @@
         <section class="card-panel mb-4">
           <h2 class="section-title">資料來源</h2>
           <div class="source-list">
-            <p class="mb-2">本小幫手的知識庫來自亞洲大學圖書館的公開公告：</p>
+            <p class="mb-2">本小幫手的知識庫來自亞洲大學活動報名系統的公開資料：</p>
             <ul class="ps-3 mb-2">
-              <li><a href="https://library.asia.edu.tw/p/406-1004-15877,r45.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">115-1 電子資源利用講習（9 場次明細）</a></li>
-              <li><a href="https://library.asia.edu.tw/p/403-1004-45.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">電子資源利用講習及報名（歷年列表）</a></li>
+              <li><a href="https://webap.asia.edu.tw/cfd2020" target="_blank" rel="noopener noreferrer">亞洲大學活動報名系統（115-1 通識教育活動）</a></li>
+              <li><a href="https://www.asia.edu.tw/" target="_blank" rel="noopener noreferrer">亞洲大學全球資訊網（校園活動行事曆）</a></li>
             </ul>
-            <p class="mb-0">活動資訊以圖書館公告為準，本網頁僅為課程練習。</p>
+            <p class="mb-0">活動資訊以學校公告為準，本網頁僅為課程練習。</p>
           </div>
         </section>
 
@@ -352,7 +352,7 @@
           <div class="mt-1">網站系統建置與規劃｜作業 2-B｜僅供課程練習使用，非官方服務</div>
         </div>
         <div class="col-md-4 text-md-end mt-2 mt-md-0">
-          <a href="https://library.asia.edu.tw/p/406-1004-15877,r45.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">圖書館原始公告</a>
+          <a href="https://webap.asia.edu.tw/cfd2020" target="_blank" rel="noopener noreferrer">學校活動報名系統</a>
         </div>
       </div>
     </div>
@@ -368,12 +368,15 @@
 
     // 還沒舉辦的場次（資料來源：115-1 公告），供「加入行事曆」使用
     const UPCOMING = [
-      { title: '115-1 電子資源利用講習(6)_InCites JCR',
-        start: '20261209T151000', end: '20261209T170000',
-        location: 'Teams 線上同步教學課程', detail: '線上課程連結網址將於活動開始前3日 E-Mail 至報名者個人信箱。' },
-      { title: '115-1 Turnitin AI 寫作偵測功能講習(3)',
-        start: '20261210T121000', end: '20261210T130000',
-        location: 'Teams 線上同步教學課程', detail: '本校專任教師優先、碩博士研究生。不需報名，直接點選連結即可。' }
+      { title: '永續講座-永續創生下的有機循環經濟新範式',
+        start: '20261214T151000', end: '20261214T170000',
+        location: 'M001', detail: '講者：逢甲大學永續長朱正永特聘教授。網路報名尚有名額，現場 50 名。研習時數 2 小時。' },
+      { title: '國際志工服務經驗傳承與行動啟發',
+        start: '20261207T180000', end: '20261207T200000',
+        location: 'L009', detail: '講者：蔣雅婷。網路報名尚有名額（剩 20 名），現場 10 名。研習時數 2 小時。' },
+      { title: 'AU聖市．AU XMAS FEST',
+        start: '20261210T180000', end: '20261210T200000',
+        location: 'A101', detail: '主辦：亞洲大學第二十六屆學生會。現場 450 名。研習時數 2 小時。' }
     ];
 
     // ===== 元素 =====
@@ -541,7 +544,7 @@
       return '【試玩模式】目前還沒接上後端，所以這不是 AI 的回答。\n\n' +
              '你的問題是：「' + question + '」\n\n' +
              '等 Apps Script 部署完成、把 /exec 網址貼到 index.html 的 SCRIPT_URL 之後，' +
-             '這裡就會顯示 Gemini 產生的 IG 貼文、海報標語與 hashtag。';
+             '這裡就會顯示 Gemini 產生的海報主標題、副標題、宣傳標語、短文與 hashtag。';
     }
 
     // ===== 對話紀錄 =====
@@ -625,8 +628,8 @@
         text: ev.title,
         dates: ev.start + '/' + ev.end,
         location: ev.location,
-        details: ev.detail + '\n\n資料來源：亞洲大學圖書館 115-1 電子資源利用講習公告\n' +
-                 'https://library.asia.edu.tw/p/406-1004-15877,r45.php?Lang=zh-tw'
+        details: ev.detail + '\n\n資料來源：亞洲大學活動報名系統\n' +
+                 'https://webap.asia.edu.tw/cfd2020'
       });
       return 'https://calendar.google.com/calendar/render?' + params.toString();
     }

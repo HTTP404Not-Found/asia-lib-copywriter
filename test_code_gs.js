@@ -114,7 +114,13 @@ check('有打 Gemini', fetchCalls.length === 1 && fetchCalls[0].url.includes('ge
 check('金鑰在網址 query 而非 body', fetchCalls[0].url.includes('key='));
 const body = JSON.parse(fetchCalls[0].opts.payload);
 check('有帶 system_instruction', !!body.system_instruction);
-check('system prompt 含 9 場次資料', body.system_instruction.parts[0].text.includes('InCites JCR'));
+check('system prompt 含 7 場次資料', (body.system_instruction.parts[0].text.match(/=== 場次 [A-G] ===/g) || []).length === 7);
+check('system prompt 含永續講座', body.system_instruction.parts[0].text.includes('永續創生下的有機循環經濟新範式'));
+check('system prompt 含額滿狀況', body.system_instruction.parts[0].text.includes('網路報名狀況：已額滿'));
+check('system prompt 含名額拆解欄位', body.system_instruction.parts[0].text.includes('網路報名上限：') &&
+      body.system_instruction.parts[0].text.includes('現場名額：'));
+check('system prompt 含禁止描述演講內容', body.system_instruction.parts[0].text.includes('不可以描述演講內容'));
+check('system prompt 含海報文案格式', body.system_instruction.parts[0].text.includes('海報主標題'));
 check('system prompt 含「沒有提到」規則', body.system_instruction.parts[0].text.includes('沒有提到'));
 check('temperature 設低', body.generationConfig.temperature <= 0.3);
 
@@ -205,6 +211,8 @@ console.log('\n=== 10. 測試題設定 ===');
 check('測試題 5 題', TEST_QUESTIONS.length === 5, '實際 ' + TEST_QUESTIONS.length);
 check('含「資料裡沒有」題', TEST_QUESTIONS.some(q => /115-2/.test(q)));
 check('含「無關」題', TEST_QUESTIONS.some(q => /乘以/.test(q)));
+check('含海報文案題', TEST_QUESTIONS.some(q => /海報文案/.test(q)));
+check('含額滿題', TEST_QUESTIONS.some(q => /額滿/.test(q)));
 
 console.log('\n==================');
 console.log('PASS: ' + pass + '   FAIL: ' + fail);
